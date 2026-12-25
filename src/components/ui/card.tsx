@@ -8,7 +8,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-border bg-surface p-5 shadow-[0_2px_12px_-6px_rgba(0,0,0,0.25)] transition-colors",
+        "rounded-xl border border-border bg-surface p-5 transition-colors",
         glass && "glass",
         className,
       )}
@@ -39,7 +39,7 @@ export function CardTitle({
   return (
     <h3
       className={cn(
-        "font-display text-xl tracking-wide text-foreground",
+        "font-display text-lg text-foreground",
         className,
       )}
       {...props}

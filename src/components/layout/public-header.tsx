@@ -7,14 +7,13 @@ import { LanguageSwitcher } from "./language-switcher";
 import { ThemeToggle } from "./theme-toggle";
 import { PublicMobileNav } from "./public-mobile-nav";
 import { buttonVariants } from "@/components/ui/button";
-import { ArrowUpRight } from "lucide-react";
 
 export async function PublicHeader() {
   const { tr } = await getI18n();
 
   const [session, settings] = await Promise.all([auth(), getClubSettings()]);
   return (
-    <header className="glass sticky top-0 z-40 border-b border-border">
+    <header className="app-bar sticky top-0 z-40 border-b border-border">
       <div className="mx-auto flex h-16 sm:h-20 max-w-7xl items-center gap-2 sm:gap-3 px-4 sm:px-6 lg:gap-4">
         <Logo />
         <nav
@@ -67,7 +66,6 @@ export async function PublicHeader() {
             })}
           >
             {session ? tr("Book a table") : tr("Join the club")}
-            <ArrowUpRight size={16} />
           </Link>
           <PublicMobileNav signedIn={!!session} />
         </div>

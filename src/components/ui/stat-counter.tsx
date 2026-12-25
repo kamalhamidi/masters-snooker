@@ -22,13 +22,19 @@ export function StatCounter({
 
   const reducedMotion = useReducedMotion();
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
+  // Bottom edge only: a side margin would keep narrow numbers near the screen
+  // edge from ever counting as visible on phones.
+  const inView = useInView(ref, { once: true, margin: "0px 0px -40px 0px" });
   const [display, setDisplay] = useState(0);
 
   useEffect(() => {
-    if (!inView || reducedMotion) return;
-    const start = performance.now();
+    if (!inView) return;
     let raf: number;
+    if (reducedMotion) {
+      raf = requestAnimationFrame(() => setDisplay(value));
+      return () => cancelAnimationFrame(raf);
+    }
+    const start = performance.now();
     const tick = (now: number) => {
       const t = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - t, 3);
@@ -47,7 +53,7 @@ export function StatCounter({
     >
       <span aria-hidden="true">
         {prefix}
-        {(reducedMotion ? value : display).toLocaleString(locale)}
+        {display.toLocaleString(locale)}
         {suffix}
       </span>
     </span>

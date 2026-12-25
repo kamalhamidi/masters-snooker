@@ -36,7 +36,7 @@ export function LanguageSwitcher() {
           document.cookie = `${localeCookie}=${next}; Path=/; Max-Age=31536000; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
           startTransition(() => router.refresh());
         }}
-        className="h-11 w-[80px] appearance-none rounded-xl border border-border bg-elevated ps-7 pe-2 text-xs font-semibold text-foreground disabled:opacity-60"
+        className="h-11 w-[94px] appearance-none rounded-xl border border-border bg-elevated ps-7 pe-2 text-xs font-semibold text-foreground disabled:opacity-60"
       >
         {locales.map((code) => (
           <option key={code} value={code} lang={code}>

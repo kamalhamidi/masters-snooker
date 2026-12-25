@@ -77,7 +77,6 @@ export function RegisterForm() {
 
   return (
     <Card className="w-full max-w-md p-6 sm:p-8">
-      <p className="eyebrow mb-3 text-gold">{tr("Your place in the club")}</p>
       <h1 className="font-display text-4xl tracking-wide">
         {tr("Join the club")}
       </h1>

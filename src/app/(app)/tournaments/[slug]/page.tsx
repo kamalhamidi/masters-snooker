@@ -87,7 +87,7 @@ export default async function TournamentDetailPage({
         )}
       >
         <div className="relative z-10 max-w-2xl">
-          <div className="mb-3 flex flex-wrap gap-2">
+          <div className="mb-3 flex flex-wrap gap-2 *:border-white/25 *:bg-black/40 *:text-white">
             {tournament.isChampionship && (
               <Badge variant="gold">
                 <Crown size={13} /> {tr("Championship")}
@@ -109,8 +109,8 @@ export default async function TournamentDetailPage({
           <h1 className="font-display text-4xl tracking-wide text-white sm:text-6xl">
             {tournament.name}
           </h1>
-          <p className="mt-3 text-emerald-100/85">{tournament.description}</p>
-          <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-emerald-100/75">
+          <p className="mt-3 text-white/85">{tournament.description}</p>
+          <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/85">
             <span className="flex items-center gap-1.5">
               <Calendar size={15} /> {formatDate(tournament.startDate, locale)}
               {tournament.endDate &&
@@ -120,7 +120,7 @@ export default async function TournamentDetailPage({
               <Users size={15} /> {approved.length}/{tournament.maxPlayers}{" "}
               {tr("players")}
             </span>
-            <span className="flex items-center gap-1.5 font-semibold text-gold-soft">
+            <span className="flex items-center gap-1.5 font-semibold text-[#ecd07a]">
               <Trophy size={15} /> {formatCents(tournament.prizePool, locale)}{" "}
               {tr("prize pool")}
             </span>

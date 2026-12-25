@@ -19,7 +19,7 @@ export function Progress({
     >
       <div
         className={cn(
-          "h-full rounded-full bg-gradient-to-r from-emerald-accent to-emerald-bright transition-[width] duration-700 ease-out",
+          "h-full rounded-full bg-emerald-accent transition-[width] duration-700 ease-out",
           barClassName
         )}
         style={{ width: `${Math.min(100, Math.max(0, value))}%` }}

@@ -2870,5 +2870,61 @@
   "Invalid input: expected number, received string": {
     "fr": "Saisissez un nombre valide",
     "ar": "أدخل رقمًا صالحًا"
+  },
+  "Your next great frame starts here.": {
+    "fr": "Votre prochaine grande partie commence ici.",
+    "ar": "شوطك الرائع القادم يبدأ هنا."
+  },
+  "Your club. Your next level.": {
+    "fr": "Votre club. Votre prochain niveau.",
+    "ar": "ناديك. مستواك القادم."
+  },
+  "Big nights. Great matches.": {
+    "fr": "Grandes soirées. Beaux matchs.",
+    "ar": "أمسيات مميزة. مباريات رائعة."
+  },
+  "The ones to catch": {
+    "fr": "Les joueurs à dépasser",
+    "ar": "لاعبون عليك اللحاق بهم"
+  },
+  "Good games. Great company.": {
+    "fr": "Du beau jeu. De belles rencontres.",
+    "ar": "لعب ممتع. رفقة رائعة."
+  },
+  "{wins} wins, level {level}": {
+    "fr": "{wins} victoires, niveau {level}",
+    "ar": "{wins} انتصارات، المستوى {level}"
+  },
+  "Rank {rank} in the club with {points} points": {
+    "fr": "Rang {rank} au club avec {points} points",
+    "ar": "المرتبة {rank} في النادي برصيد {points} نقطة"
+  },
+  "You": {
+    "fr": "Vous",
+    "ar": "أنت"
+  },
+  "Entry fee": {
+    "fr": "Frais d'inscription",
+    "ar": "رسوم المشاركة"
+  },
+  "Reward points": {
+    "fr": "Points de récompense",
+    "ar": "نقاط المكافآت"
+  },
+  "There's a great frame ahead of you.": {
+    "fr": "Une belle partie vous attend.",
+    "ar": "شوط رائع بانتظارك."
+  },
+  "Book your next session or check in when you arrive. We'll keep track of the progress.": {
+    "fr": "Réservez votre prochaine session ou enregistrez-vous à votre arrivée. Nous suivons votre progression.",
+    "ar": "احجز جلستك القادمة أو سجّل حضورك عند وصولك. وسنتابع تقدمك."
+  },
+  "Club check-in": {
+    "fr": "Enregistrement au club",
+    "ar": "تسجيل الحضور"
+  },
+  "Decline": {
+    "fr": "Refuser",
+    "ar": "رفض"
   }
 }

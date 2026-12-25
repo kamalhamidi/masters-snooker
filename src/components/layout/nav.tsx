@@ -75,37 +75,37 @@ export function SidebarNav({
   const { tr } = useI18n();
 
   const pathname = usePathname();
-  const items = [
-    ...PLAYER_NAV,
+  const clubItems = [
     ...(role === "EMPLOYEE" || role === "CHEF" ? STAFF_NAV : []),
     ...(role === "CHEF" ? CHEF_NAV : []),
   ];
+  const items = [...PLAYER_NAV, ...clubItems];
+  // The most specific match wins, so /admin/tables doesn't also light up Admin
+  const activeHref = items
+    .filter((item) => isActive(pathname, item.href))
+    .sort((a, b) => b.href.length - a.href.length)[0]?.href;
 
   return (
     <nav aria-label={tr("Main")} className="flex flex-col gap-1">
       {items.map((item) => {
-        const active = isActive(pathname, item.href);
+        const active = item.href === activeHref;
         return (
           <Link
             key={item.href}
             href={item.href}
             onClick={onNavigate}
             className={cn(
-              "flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all",
+              "flex min-h-11 items-center gap-3 rounded-lg px-3.5 text-sm font-medium transition-colors",
+              item === clubItems[0] &&
+                "relative mt-5 before:absolute before:inset-x-0 before:-top-3 before:h-px before:bg-border",
               active
-                ? "bg-emerald-accent/12 text-emerald-bright"
+                ? "bg-felt text-white"
                 : "text-muted hover:bg-surface-hover hover:text-foreground",
             )}
             aria-current={active ? "page" : undefined}
           >
-            <item.icon
-              size={19}
-              className={active ? "text-emerald-bright" : ""}
-            />
+            <item.icon size={19} />
             {tr(item.label)}
-            {active && (
-              <span className="ms-auto h-1.5 w-1.5 rounded-full bg-emerald-bright" />
-            )}
           </Link>
         );
       })}
@@ -122,7 +122,7 @@ export function BottomNav({ live, role }: { live?: boolean; role: Role }) {
     <>
       <nav
         aria-label={tr("Mobile")}
-        className="glass fixed inset-x-0 bottom-0 z-40 border-t border-border pb-[env(safe-area-inset-bottom)] lg:hidden"
+        className="app-bar fixed inset-x-0 bottom-0 z-40 border-t border-border pb-[env(safe-area-inset-bottom)] lg:hidden"
       >
         <div className="mx-auto flex max-w-lg items-stretch justify-around">
           {BOTTOM_NAV.map((item) => {

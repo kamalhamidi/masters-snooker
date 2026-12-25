@@ -1,7 +1,7 @@
 "use client";
 
 import { useI18n } from "@/lib/i18n/provider";
-import { useEffect, useState } from "react";
+import { useHydrated } from "@/lib/use-hydrated";
 
 import {
   Area,
@@ -18,11 +18,7 @@ export function PointsChart({
   data: { date: string; points: number }[];
 }) {
   const { tr, locale } = useI18n();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useHydrated();
 
   if (!mounted) {
     return <div className="h-56 w-full animate-pulse rounded-xl bg-surface/50" />;
@@ -37,7 +33,7 @@ export function PointsChart({
   }
 
   return (
-    <div className="h-56 w-full">
+    <div className="h-56 w-full min-w-0">
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart
           data={data}
@@ -45,8 +41,8 @@ export function PointsChart({
         >
           <defs>
             <linearGradient id="pointsFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#10b981" stopOpacity={0.35} />
-              <stop offset="100%" stopColor="#10b981" stopOpacity={0} />
+              <stop offset="0%" stopColor="var(--emerald)" stopOpacity={0.28} />
+              <stop offset="100%" stopColor="var(--emerald)" stopOpacity={0} />
             </linearGradient>
           </defs>
           <XAxis
@@ -87,8 +83,8 @@ export function PointsChart({
             type="monotone"
             dataKey="points"
             name={tr("Points")}
-            stroke="#34d399"
-            strokeWidth={2.5}
+            stroke="var(--emerald-bright)"
+            strokeWidth={2}
             fill="url(#pointsFill)"
           />
         </AreaChart>

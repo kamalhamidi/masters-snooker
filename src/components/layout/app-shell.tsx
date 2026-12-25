@@ -1,6 +1,6 @@
 import { getI18n } from "@/lib/i18n/server";
 import Link from "next/link";
-import { Bell, CalendarClock, ChevronRight } from "lucide-react";
+import { Bell } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getClubSettings } from "@/lib/club";
@@ -34,21 +34,16 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
       {session && (
         <aside className="fixed inset-y-0 start-0 z-30 hidden w-64 flex-col border-e border-border bg-elevated p-5 lg:flex overflow-y-auto">
           <Logo href="/dashboard" size="lg" className="mb-6 self-center" />
-          <p className="eyebrow mb-3 px-3.5 text-faint">{tr("Your club")}</p>
           <SidebarNav role={session.user.role} />
           <div className="mt-auto space-y-2 pt-6">
             <Link
               href="/reservations"
-              className="mb-4 block rounded-xl border border-gold/20 bg-gold/5 p-4"
+              className={buttonVariants({
+                variant: "gold",
+                className: "mb-4 w-full",
+              })}
             >
-              <CalendarClock size={20} className="mb-2 text-gold" />
-              <span className="block text-sm font-semibold">
-                {tr("Make time for a frame.")}
-              </span>
-              <span className="mt-1 flex items-center justify-between text-xs text-muted">
-                {tr("Reserve your next session")}
-                <ChevronRight size={14} />
-              </span>
+              {tr("Book a table")}
             </Link>
             <Link
               href="/profile"
@@ -63,7 +58,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
                 <span className="block truncate text-sm font-semibold">
                   {session.user.name}
                 </span>
-                <span className="block text-xs capitalize text-faint">
+                <span className="block text-xs lowercase text-faint first-letter:uppercase">
                   {tr(session.user.role)}
                 </span>
               </span>
@@ -75,15 +70,18 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
 
       <div className={session ? "lg:ps-64" : ""}>
         {/* Top bar */}
-        <header className="glass sticky top-0 z-30 border-b border-border">
+        <header className="app-bar sticky top-0 z-30 border-b border-border">
           <div className="mx-auto flex min-h-16 flex-wrap py-2 max-w-7xl items-center gap-3 px-4 sm:px-6">
             <Logo href={session ? "/dashboard" : "/"} className="lg:hidden" />
-            <span className="eyebrow hidden text-muted lg:block">
-              {tr("Master's Snooker / Member club")}
-            </span>
             {settings.isLive && (
-              <Link href="/live" className="hidden sm:block">
-                <LiveBadge />
+              <Link
+                href="/live"
+                className="hidden min-h-11 min-w-0 items-center gap-3 text-sm font-medium underline-offset-4 hover:underline sm:flex"
+              >
+                <LiveBadge className="shrink-0" />
+                <span className="hidden truncate lg:block">
+                  {settings.streamTitle ?? tr("Watch the action")}
+                </span>
               </Link>
             )}
             <div className="ms-auto flex items-center gap-1">

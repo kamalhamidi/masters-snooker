@@ -18,24 +18,24 @@ export async function PublicFooter() {
           </p>
         </div>
         <div className="space-y-3 text-sm text-muted">
-          <h3 className="font-display text-lg tracking-wide text-foreground">
+          <h3 className="font-display text-base text-foreground">
             {tr("Visit us")}
           </h3>
           <p className="flex items-center gap-2.5">
-            <MapPin size={16} className="shrink-0 text-emerald-bright" />
+            <MapPin size={16} className="shrink-0 text-gold" />
             {tr("12 Break Street, Downtown")}
           </p>
           <p className="flex items-center gap-2.5">
-            <Clock size={16} className="shrink-0 text-emerald-bright" />
+            <Clock size={16} className="shrink-0 text-gold" />
             {tr("Daily 10:00 AM — 2:00 AM")}
           </p>
           <p className="flex items-center gap-2.5">
-            <Phone size={16} className="shrink-0 text-emerald-bright" />
+            <Phone size={16} className="shrink-0 text-gold" />
             +20 100 000 0000
           </p>
         </div>
         <div className="space-y-3 text-sm">
-          <h3 className="font-display text-lg tracking-wide text-foreground">
+          <h3 className="font-display text-base text-foreground">
             {tr("Quick links")}
           </h3>
           <nav

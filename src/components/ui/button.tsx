@@ -3,13 +3,13 @@ import { cn } from "@/lib/utils";
 import { forwardRef } from "react";
 
 const buttonVariantsBase = cva(
-  "inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-200 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98] cursor-pointer whitespace-nowrap",
+  "inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98] cursor-pointer whitespace-nowrap",
   {
     variants: {
       variant: {
         primary:
-          "bg-emerald-accent text-[#031b13] hover:bg-emerald-bright shadow-sm shadow-emerald-accent/15",
-        gold: "bg-gold text-black hover:bg-gold-soft shadow-lg shadow-gold/20",
+          "bg-emerald-accent text-[#04160b] hover:bg-[#4cc07d]",
+        gold: "bg-[#d9b23f] text-[#1a1206] hover:bg-[#ecd07a]",
         secondary:
           "bg-surface border border-border-strong text-foreground hover:bg-surface-hover",
         ghost: "text-muted hover:text-foreground hover:bg-surface-hover",

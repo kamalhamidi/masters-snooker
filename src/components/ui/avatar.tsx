@@ -25,7 +25,7 @@ export function Avatar({
       <img
         src={src}
         alt={name}
-        className={cn("rounded-full object-cover ring-2 ring-border", SIZES[size], className)}
+        className={cn("shrink-0 rounded-full object-cover ring-1 ring-border-strong", SIZES[size], className)}
       />
     );
   }
@@ -33,7 +33,7 @@ export function Avatar({
     <div
       aria-label={name}
       className={cn(
-        "flex items-center justify-center rounded-full bg-felt-light font-bold text-emerald-bright ring-2 ring-border select-none",
+        "flex shrink-0 items-center justify-center rounded-full bg-surface-hover font-semibold text-foreground ring-1 ring-border-strong select-none",
         SIZES[size],
         className
       )}

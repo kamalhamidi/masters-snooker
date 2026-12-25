@@ -1,7 +1,7 @@
 "use client";
 
 import { useI18n } from "@/lib/i18n/provider";
-import { useEffect, useState } from "react";
+import { useHydrated } from "@/lib/use-hydrated";
 
 import {
   Bar,
@@ -14,7 +14,7 @@ import {
 
 export function SimpleBarChart({
   data,
-  color = "#10b981",
+  color = "var(--emerald)",
   height = 220,
   valueFormatter,
 }: {
@@ -24,11 +24,7 @@ export function SimpleBarChart({
   valueFormatter?: (v: number) => string;
 }) {
   const { locale } = useI18n();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useHydrated();
 
   if (!mounted) {
     return <div style={{ height }} className="w-full animate-pulse rounded-xl bg-surface/50" />;

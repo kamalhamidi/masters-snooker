@@ -14,8 +14,8 @@ const badgeVariants = cva(
           "bg-emerald-accent/15 text-emerald-bright border border-emerald-accent/30",
         gold: "bg-gold/15 text-gold-soft border border-gold/30",
         live: "bg-live/15 text-live border border-live/30",
-        blue: "bg-sky-500/15 text-sky-400 border border-sky-500/30",
-        purple: "bg-violet-500/15 text-violet-400 border border-violet-500/30",
+        blue: "bg-sky-500/15 text-sky-300 [.light_&]:text-sky-800 border border-sky-500/30",
+        purple: "bg-violet-500/15 text-violet-300 [.light_&]:text-violet-800 border border-violet-500/30",
       },
     },
     defaultVariants: { variant: "default" },
@@ -60,7 +60,7 @@ export function LiveBadge({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full bg-live px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-white animate-pulse-live",
+        "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-live px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-white animate-pulse-live",
         className,
       )}
     >
