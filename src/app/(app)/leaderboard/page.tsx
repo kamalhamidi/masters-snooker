@@ -1,12 +1,14 @@
 import { getI18n } from "@/lib/i18n/server";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Crown, TrendingUp, TrendingDown, Minus } from "lucide-react";
+import { TrendingUp, TrendingDown, Minus } from "lucide-react";
+import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { cn } from "@/lib/utils";
 import { Card } from "@/components/ui/card";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
+import { RankBall } from "@/components/ui/rank-ball";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { tr } = await getI18n();
@@ -25,9 +27,12 @@ export default async function LeaderboardPage({
 }: {
   searchParams: Promise<{ period?: string }>;
 }) {
-  const { tr, locale } = await getI18n();
-
-  const { period } = await searchParams;
+  const [{ tr, locale }, session, { period }] = await Promise.all([
+    getI18n(),
+    auth(),
+    searchParams,
+  ]);
+  const myId = session?.user.playerId;
   const active = PERIODS.some((p) => p.key === period) ? period! : "all";
 
   // Compute period filter date upfront
@@ -99,51 +104,57 @@ export default async function LeaderboardPage({
       </div>
 
       {/* Podium */}
-      <div className="grid grid-cols-3 items-end gap-3 sm:gap-5">
+      <ol className="felt-texture grid grid-cols-3 items-end rounded-2xl px-2 pt-6 text-white sm:px-8 sm:pt-8">
         {[podium[1], podium[0], podium[2]].map((p, i) => {
-          if (!p) return <div key={i} />;
+          if (!p) return <li key={i} aria-hidden />;
           const place = i === 1 ? 1 : i === 0 ? 2 : 3;
           return (
-            <Card
+            <li
               key={p.id}
-              glass
-              className={cn(
-                "flex flex-col items-center gap-2 text-center",
-                place === 1
-                  ? "border-gold/50 pb-8 pt-6 shadow-lg shadow-gold/10"
-                  : "pb-5 pt-4 opacity-95",
-              )}
+              className="flex min-w-0 flex-col items-center px-1 text-center sm:px-4"
             >
-              {place === 1 && <Crown className="h-6 w-6 text-gold" />}
               <Avatar
                 name={p.user.name}
                 src={p.user.avatarUrl}
                 size={place === 1 ? "lg" : "md"}
-                className={place === 1 ? "ring-gold/70" : ""}
+                className={place === 1 ? "ring-2 ring-gold" : ""}
               />
               <p
                 className={cn(
-                  "w-full truncate px-1 font-semibold",
-                  place === 1 ? "text-base" : "text-sm",
+                  "mt-3 w-full font-semibold leading-snug",
+                  place === 1 ? "text-sm sm:text-lg" : "text-sm",
                 )}
               >
                 {p.user.name}
+                {p.id === myId && (
+                  <span className="block text-xs font-medium text-white/85">
+                    {tr("You")}
+                  </span>
+                )}
               </p>
               <p
                 className={cn(
-                  "font-display tracking-wide",
+                  "font-display",
                   place === 1
-                    ? "text-3xl text-gold"
-                    : "text-2xl text-emerald-bright",
+                    ? "text-2xl text-[#ecd07a] sm:text-4xl"
+                    : "text-xl sm:text-2xl",
                 )}
               >
                 {p.points.toLocaleString(locale)}
               </p>
-              <span className="font-display text-xl text-faint">#{place}</span>
-            </Card>
+              {/* Steps of the podium, topped by the ball for that place */}
+              <div
+                className={cn(
+                  "mt-4 flex w-full justify-center rounded-t-lg bg-black/25 pt-3",
+                  place === 1 ? "h-28" : place === 2 ? "h-20" : "h-16",
+                )}
+              >
+                <RankBall rank={place} size="lg" />
+              </div>
+            </li>
           );
         })}
-      </div>
+      </ol>
 
       {/* Table / cards */}
       <Card className="overflow-hidden p-0">
@@ -154,20 +165,33 @@ export default async function LeaderboardPage({
             return (
               <li
                 key={p.id}
-                className="group relative flex items-center gap-3 border-b border-border px-4 py-3.5 transition-colors last:border-0 hover:bg-surface-hover sm:gap-4 sm:px-6"
+                className={cn(
+                  "flex items-center gap-3 border-b border-border px-4 py-3 last:border-0 sm:gap-4 sm:px-6",
+                  p.id === myId && "bg-emerald-accent/12",
+                )}
               >
-                <span className="w-7 text-center font-display text-xl text-faint">
-                  {rank}
-                </span>
-                <Avatar name={p.user.name} src={p.user.avatarUrl} size="sm" />
+                <RankBall rank={rank} />
+                <Avatar
+                  name={p.user.name}
+                  src={p.user.avatarUrl}
+                  size="sm"
+                  className="hidden sm:flex"
+                />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-semibold">
-                    {p.user.name}
+                  <p className="flex items-baseline gap-2 text-sm font-semibold">
+                    <span className="truncate">{p.user.name}</span>
+                    {p.id === myId && (
+                      <span className="shrink-0 text-xs font-medium text-emerald-bright">
+                        {tr("You")}
+                      </span>
+                    )}
                   </p>
                   <p className="text-xs text-muted">
-                    {tr("Lv")} {p.level} · {winsMap.get(p.id) ?? 0} {tr("wins")}
-                    <span className="hidden sm:inline">
-                      {p.badges.length > 0 && " · "}
+                    {tr("{wins} wins, level {level}", {
+                      wins: winsMap.get(p.id) ?? 0,
+                      level: p.level,
+                    })}
+                    <span className="ms-2 hidden sm:inline">
                       {p.badges.map((b) => b.badge.icon).join(" ")}
                     </span>
                   </p>
@@ -196,7 +220,7 @@ export default async function LeaderboardPage({
                   )}
                   {delta !== 0 && Math.abs(delta)}
                 </span>
-                <span className="w-16 text-end font-display text-xl text-emerald-bright">
+                <span className="w-16 text-end font-display text-lg">
                   {p.points.toLocaleString(locale)}
                 </span>
               </li>

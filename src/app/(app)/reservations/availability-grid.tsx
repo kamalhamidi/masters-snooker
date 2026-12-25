@@ -11,6 +11,7 @@ import { Dialog } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Select, Label } from "@/components/ui/input";
 import { cn, formatCents } from "@/lib/utils";
+import { useHydrated } from "@/lib/use-hydrated";
 
 import {
   OPEN_HOUR,
@@ -62,8 +63,13 @@ export function AvailabilityGrid({
   );
 
   const slotDate = (hour: number) => reservationSlotDate(date, hour);
+  // Slot state depends on the viewer's clock and time zone, which the server
+  // cannot know. Render slots as unavailable until the browser takes over.
+  const hydrated = useHydrated();
   const slotState = (tableId: string, hour: number) =>
-    reservationSlotState(date, tableId, hour, reservations);
+    hydrated
+      ? reservationSlotState(date, tableId, hour, reservations)
+      : "past";
 
   async function book() {
     if (!picked) return;

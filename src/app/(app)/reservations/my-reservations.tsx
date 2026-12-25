@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { formatDateTime } from "@/lib/utils";
+import { useHydrated } from "@/lib/use-hydrated";
 import type { ReservationStatus } from "@prisma/client";
 
 type Item = {
@@ -32,6 +33,7 @@ export function MyReservations({ reservations }: { reservations: Item[] }) {
   const { tr, locale } = useI18n();
 
   const router = useRouter();
+  const hydrated = useHydrated();
 
   async function cancel(id: string) {
     const res = await fetch("/api/reservations", {
@@ -58,12 +60,17 @@ export function MyReservations({ reservations }: { reservations: Item[] }) {
         <Card key={r.id} className="flex flex-wrap items-center gap-3 py-4">
           <div className="min-w-0 flex-1">
             <p className="font-semibold">{r.tableName}</p>
-            <p className="text-sm text-muted">
-              {formatDateTime(r.start, locale)} →{" "}
-              {new Date(r.end).toLocaleTimeString(locale, {
-                hour: "numeric",
-                minute: "2-digit",
-              })}
+            {/* Shown in the visitor's time zone, so wait for the browser */}
+            <p className="min-h-5 text-sm text-muted">
+              {hydrated && (
+                <>
+                  {formatDateTime(r.start, locale)} –{" "}
+                  {new Date(r.end).toLocaleTimeString(locale, {
+                    hour: "numeric",
+                    minute: "2-digit",
+                  })}
+                </>
+              )}
             </p>
           </div>
           <Badge variant={STATUS_VARIANT[r.status]}>{tr(r.status)}</Badge>

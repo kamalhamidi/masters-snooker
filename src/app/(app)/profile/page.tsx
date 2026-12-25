@@ -105,8 +105,8 @@ export default async function ProfilePage() {
             </div>
           </div>
           <div className="text-center">
-            <div className="flex h-20 w-20 items-center justify-center rounded-full border-4 border-gold/40 bg-felt">
-              <span className="font-display text-4xl text-gold">
+            <div className="flex h-20 w-20 items-center justify-center rounded-full border-2 border-gold/60 bg-felt">
+              <span className="font-display text-4xl text-white">
                 {lvl.level}
               </span>
             </div>

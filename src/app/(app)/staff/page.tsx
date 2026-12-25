@@ -79,7 +79,7 @@ export default async function StaffPage() {
             {tr("Run matches, confirm bookings and check players in.")}
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Link href="/staff/scan">
             <Button variant="secondary">
               <QrCode size={16} /> {tr("Scan check-in")}
@@ -157,7 +157,7 @@ export default async function StaffPage() {
 
       {/* Pending reservations */}
       <section className="space-y-3">
-        <CardHeader className="mb-0">
+        <CardHeader className="mb-3">
           <CardTitle className="text-2xl">
             {tr("Pending reservations")}
           </CardTitle>

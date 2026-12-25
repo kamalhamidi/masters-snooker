@@ -100,46 +100,46 @@ export default async function TournamentsPage({
             const s = STATUS_LABEL[t.status];
             return (
               <Link key={t.id} href={`/tournaments/${t.slug}`}>
-                <Card className="group flex h-full flex-col transition-all hover:-translate-y-1 hover:border-gold/50 hover:shadow-lg hover:shadow-gold/5">
+                <Card className="group flex h-full flex-col hover:border-border-strong hover:bg-surface-hover">
                   {/* banner strip */}
                   <div
                     className={cn(
-                      "relative -mx-5 -mt-5 mb-4 flex h-24 items-end justify-between rounded-t-2xl px-5 pb-3",
-                      t.isChampionship
-                        ? "bg-gradient-to-br from-gold/30 via-felt to-felt"
-                        : "bg-gradient-to-br from-emerald-accent/25 via-felt to-felt",
+                      "relative -mx-5 -mt-5 mb-4 flex min-h-32 flex-col justify-between gap-4 rounded-t-xl px-5 py-4 text-white felt-texture",
+                      t.isChampionship && "border-b-2 border-gold",
                     )}
                   >
                     {t.isChampionship && (
-                      <Crown className="absolute end-4 top-4 h-6 w-6 text-gold" />
+                      <Crown className="absolute end-4 top-4 h-6 w-6 text-[#ecd07a]" />
                     )}
-                    <Badge variant={s.variant}>{tr(s.label)}</Badge>
-                    {myEntry && (
-                      <Badge
-                        variant={
-                          myEntry.status === "APPROVED"
-                            ? "emerald"
-                            : myEntry.status === "REJECTED"
-                              ? "live"
-                              : "blue"
-                        }
-                      >
-                        {myEntry.status === "APPROVED"
-                          ? tr("You're in")
-                          : myEntry.status === "PENDING"
-                            ? tr("Application pending")
-                            : tr(myEntry.status)}
-                      </Badge>
-                    )}
+                    <div className="flex flex-wrap gap-2 pe-8 *:border-white/25 *:bg-black/40 *:text-white">
+                      <Badge variant={s.variant}>{tr(s.label)}</Badge>
+                      {myEntry && (
+                        <Badge
+                          variant={
+                            myEntry.status === "APPROVED"
+                              ? "emerald"
+                              : myEntry.status === "REJECTED"
+                                ? "live"
+                                : "blue"
+                          }
+                        >
+                          {myEntry.status === "APPROVED"
+                            ? tr("You're in")
+                            : myEntry.status === "PENDING"
+                              ? tr("Application pending")
+                              : tr(myEntry.status)}
+                        </Badge>
+                      )}
+                    </div>
+                    <h3 className="font-display text-xl leading-snug">
+                      {t.name}
+                    </h3>
                   </div>
-                  <h3 className="font-display text-2xl tracking-wide group-hover:text-gold-soft">
-                    {t.name}
-                  </h3>
-                  <p className="mt-1.5 line-clamp-2 text-sm text-muted">
+                  <p className="mb-5 line-clamp-2 text-sm text-muted">
                     {t.description}
                   </p>
                   {t.winner && (
-                    <p className="mt-3 flex items-center gap-1.5 text-sm text-gold">
+                    <p className="-mt-2 mb-5 flex items-center gap-1.5 text-sm text-gold">
                       <Trophy size={14} /> {tr("Won by")} {t.winner.user.name}
                     </p>
                   )}

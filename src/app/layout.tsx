@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import { Bebas_Neue, Manrope } from "next/font/google";
+import { Manrope, Saira } from "next/font/google";
 import { Toaster } from "sonner";
 import "./globals.css";
 import { getI18n } from "@/lib/i18n/server";
 import { I18nProvider } from "@/lib/i18n/provider";
 
-const bebas = Bebas_Neue({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-bebas",
+const saira = Saira({
+  subsets: ["latin", "latin-ext"],
+  axes: ["wdth"],
+  variable: "--font-saira",
 });
 
 const manrope = Manrope({
@@ -57,7 +57,7 @@ export default async function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
       </head>
-      <body className={`${bebas.variable} ${manrope.variable} antialiased`}>
+      <body className={`${saira.variable} ${manrope.variable} antialiased`}>
         <I18nProvider language={language}>
           <a href="#main-content" className="skip-link">
             {tr("Skip to content")}

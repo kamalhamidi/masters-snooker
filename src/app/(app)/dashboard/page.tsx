@@ -4,16 +4,11 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import dynamic from "next/dynamic";
 import {
-  Trophy,
   Swords,
-  TrendingUp,
-  Medal,
   ArrowRight,
   ShieldCheck,
   ShieldAlert,
   QrCode,
-  CalendarClock,
-  Gift,
 } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -29,6 +24,7 @@ import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { StatCounter } from "@/components/ui/stat-counter";
+import { TablePlan } from "@/components/features/table-plan";
 import { MatchRow } from "@/components/features/match-row";
 import { buttonVariants } from "@/components/ui/button";
 
@@ -103,17 +99,14 @@ export default async function DashboardPage() {
       {/* Greeting + trust badge */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="eyebrow mb-2 text-muted">
-            {tr("Your game, at a glance")}
-          </p>
-          <h1 className="font-display text-4xl tracking-wide sm:text-5xl">
+          <h1 className="font-display text-4xl sm:text-5xl">
             {tr("Hey,")} {player.user.name.split(" ")[0]}
           </h1>
-          <p className="text-sm text-muted">
-            {tr("Rank")}{" "}
-            <span className="font-semibold text-gold">#{rank}</span>{" "}
-            {tr("in the club ·")} {player.points.toLocaleString(locale)}{" "}
-            {tr("pts")}
+          <p className="mt-1.5 text-muted">
+            {tr("Rank {rank} in the club with {points} points", {
+              rank,
+              points: player.points.toLocaleString(locale),
+            })}
           </p>
         </div>
         {player.trustBadge ? (
@@ -127,121 +120,102 @@ export default async function DashboardPage() {
         )}
       </div>
 
-      <section className="felt-texture overflow-hidden rounded-2xl border border-white/10 p-6 text-white sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-5">
-          <div>
-            <p className="eyebrow mb-2 text-[#e8cd6e]">
-              {tr("Make your next move")}
-            </p>
-            <h2 className="font-display text-3xl tracking-wide sm:text-4xl">
-              {tr("There's a great frame ahead of you.")}
+      {/* Upcoming */}
+      {upcomingMatches.length > 0 && (
+        <section>
+          <div className="mb-3 flex items-center justify-between">
+            <h2 className="font-display text-xl">
+              {tr("Your upcoming matches")}
             </h2>
-            <p className="mt-2 max-w-lg text-sm text-white/65">
-              {tr(
-                "Book your next session or check in when you arrive. We'll keep track of the progress.",
-              )}
-            </p>
           </div>
-          <Link
-            href="/reservations"
-            className={buttonVariants({ variant: "gold", size: "lg" })}
-          >
-            <CalendarClock size={18} />
-            {tr("Book a table")}
-            <ArrowRight size={17} />
-          </Link>
-        </div>
-        <div className="mt-6 grid gap-3 border-t border-white/15 pt-5 sm:grid-cols-3">
-          {[
-            {
-              href: "/checkin",
-              label: "Club check-in",
-              detail: tr("Open your personal QR"),
-              icon: QrCode,
-            },
-            {
-              href: "/tournaments",
-              label: tr("Find your competition"),
-              detail: tr("Explore club tournaments"),
-              icon: Trophy,
-            },
-            {
-              href: "/loyalty",
-              label: tr("{points} reward points", {
-                points: player.loyaltyPoints.toLocaleString(locale),
-              }),
-              detail: tr("See what you can redeem"),
-              icon: Gift,
-            },
-          ].map((action) => (
+          <div className="space-y-3">
+            {upcomingMatches.map((m) => (
+              <MatchRow key={m.id} match={m} perspectivePlayerId={playerId} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section className="felt-texture grid items-center overflow-hidden rounded-2xl text-white lg:grid-cols-[1fr_1.05fr]">
+        <div className="p-6 sm:p-8">
+          <h2 className="font-display text-2xl leading-tight sm:text-3xl">
+            {tr("There's a great frame ahead of you.")}
+          </h2>
+          <p className="mt-2 max-w-md text-sm leading-relaxed text-white/85">
+            {tr(
+              "Book your next session or check in when you arrive. We'll keep track of the progress.",
+            )}
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
             <Link
-              href={action.href}
-              key={action.href}
-              className="group flex items-center gap-3 rounded-xl p-3 transition-colors hover:bg-white/10"
+              href="/reservations"
+              className={buttonVariants({ variant: "gold", size: "lg" })}
             >
-              <action.icon size={21} className="shrink-0 text-[#e8cd6e]" />
-              <span className="min-w-0">
-                <span className="block text-sm font-semibold">
-                  {tr(action.label)}
-                </span>
-                <span className="mt-1 block text-xs text-white/60">
-                  {tr(action.detail)}
-                </span>
-              </span>
-              <ArrowRight
-                size={15}
-                className="ms-auto shrink-0 text-white/50"
-              />
+              {tr("Book a table")}
             </Link>
-          ))}
+            <Link
+              href="/checkin"
+              className={buttonVariants({
+                variant: "secondary",
+                size: "lg",
+                className:
+                  "border-white/30 bg-black/20 text-white hover:bg-black/35",
+              })}
+            >
+              <QrCode size={18} />
+              {tr("Club check-in")}
+            </Link>
+          </div>
         </div>
+        <TablePlan className="hidden w-full p-6 ps-0 lg:block" />
       </section>
 
-      {/* Stat cards */}
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      {/* Season so far, read as one line of a scorecard */}
+      <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border lg:grid-cols-4">
         {[
-          {
-            label: tr("Matches played"),
-            value: stats.played,
-            icon: Swords,
-            color: "text-emerald-bright",
-          },
+          { label: tr("Matches played"), value: stats.played, href: "/matches" },
           {
             label: tr("Win rate"),
             value: stats.winRate,
             suffix: "%",
-            icon: TrendingUp,
-            color: "text-gold",
-          },
-          {
-            label: tr("Ranking points"),
-            value: player.points,
-            icon: Trophy,
-            color: "text-emerald-bright",
+            href: "/matches",
           },
           {
             label: tr("Badges earned"),
             value: player._count.badges,
-            icon: Medal,
-            color: "text-gold",
+            href: "/achievements",
+          },
+          {
+            label: tr("Reward points"),
+            value: player.loyaltyPoints,
+            href: "/loyalty",
           },
         ].map((s) => (
-          <Card key={s.label} className="animate-rise">
-            <s.icon className={`mb-3 h-5 w-5 ${s.color}`} />
-            <p className="font-display text-4xl tracking-wide">
+          <div
+            key={s.label}
+            className="relative flex flex-col-reverse justify-end bg-surface p-5 transition-colors hover:bg-surface-hover"
+          >
+            <dt className="mt-1 text-sm text-muted">
+              <Link
+                href={s.href}
+                className="after:absolute after:inset-0 after:content-['']"
+              >
+                {s.label}
+              </Link>
+            </dt>
+            <dd className="font-display text-3xl sm:text-4xl">
               <StatCounter value={s.value} suffix={s.suffix ?? ""} />
-            </p>
-            <p className="mt-1 text-xs text-muted">{tr(s.label)}</p>
-          </Card>
+            </dd>
+          </div>
         ))}
-      </div>
+      </dl>
 
       <div className="grid gap-6 lg:grid-cols-3">
         {/* Points graph */}
-        <Card className="lg:col-span-2">
+        <Card className="min-w-0 lg:col-span-2">
           <CardHeader>
             <CardTitle>{tr("Points history")}</CardTitle>
-            <Badge variant="emerald">{tr("last 90 days")}</Badge>
+            <span className="text-sm text-muted">{tr("last 90 days")}</span>
           </CardHeader>
           <PointsChart data={series} />
         </Card>
@@ -252,13 +226,13 @@ export default async function DashboardPage() {
             <CardTitle>
               {tr("Level")} {lvl.level}
             </CardTitle>
-            <Badge variant="gold">
+            <span className="text-sm text-muted">
               {player.xp.toLocaleString(locale)} {tr("XP")}
-            </Badge>
+            </span>
           </CardHeader>
           <div className="flex flex-1 flex-col justify-center gap-3">
-            <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full border-4 border-gold/40 bg-felt">
-              <span className="font-display text-5xl text-gold">
+            <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full border-2 border-gold/60 bg-felt">
+              <span className="font-display text-5xl text-white">
                 {lvl.level}
               </span>
             </div>
@@ -277,26 +251,10 @@ export default async function DashboardPage() {
         </Card>
       </div>
 
-      {/* Upcoming */}
-      {upcomingMatches.length > 0 && (
-        <section>
-          <div className="mb-3 flex items-center justify-between">
-            <h2 className="font-display text-2xl tracking-wide">
-              {tr("Your upcoming matches")}
-            </h2>
-          </div>
-          <div className="space-y-3">
-            {upcomingMatches.map((m) => (
-              <MatchRow key={m.id} match={m} perspectivePlayerId={playerId} />
-            ))}
-          </div>
-        </section>
-      )}
-
       {/* Recent matches */}
       <section>
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="font-display text-2xl tracking-wide">
+          <h2 className="font-display text-xl">
             {tr("Recent matches")}
           </h2>
           <Link
